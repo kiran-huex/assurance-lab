@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic assurance lab: a guided demo</title>
+<meta name="description" content="An interactive guided demo of a small independent lab that makes AI agents in finance verifiably safe: reproducible assurance tests, translation into supervisory language, practitioner training, and adoption before a failure. Simulated data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Agentic assurance lab: guided demo">
+<meta property="og:description" content="Walk through reproducible assurance, supervisory translation, training and adoption for agentic financial systems.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbfaf7;--sf:#fff;--tx:#1f1e1b;--mu:#66635b;--bd:#dedbd2;--ac:#0f6e56;--acbg:#e1f5ee;--ok:#3b6d11;--okbg:#eaf3de;--bad:#a32d2d;--badbg:#fcebeb;--pu:#534ab7;--pubg:#eeedfe;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a18;--sf:#262522;--tx:#efece4;--mu:#a8a498;--bd:#3d3b36;--ac:#5dcaa5;--acbg:#04342c;--ok:#97c459;--okbg:#173404;--bad:#f09595;--badbg:#501313;--pu:#afa9ec;--pubg:#26215c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1a18;--sf:#262522;--tx:#efece4;--mu:#a8a498;--bd:#3d3b36;--ac:#5dcaa5;--acbg:#04342c;--ok:#97c459;--okbg:#173404;--bad:#f09595;--badbg:#501313;--pu:#afa9ec;--pubg:#26215c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;font-weight:500;margin:0 0 6px}h2{font-size:19px;font-weight:500;margin:0 0 6px}h3{font-size:16px;font-weight:500;margin:0 0 4px}
+p{margin:0 0 12px}.mu{color:var(--mu)}.sm{font-size:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px}
+.steps button{flex:1 1 110px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--bd);background:var(--sf);color:var(--mu);border-radius:8px;cursor:pointer}
+.steps button.on{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:500}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{font:inherit;font-size:15px;padding:9px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ac)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label{font-size:14px;display:flex;gap:6px;align-items:center}
+select,input[type=text]{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.bar{position:relative;height:10px;background:var(--bd);border-radius:5px;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--ac)}
+.bar i.bad{background:var(--bad)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx);opacity:.6}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;font-weight:500}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.pu{background:var(--pubg);color:var(--pu)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-weight:500;color:var(--mu)}
+.nav{display:flex;justify-content:space-between;margin-top:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.dot{flex:0 0 20px;height:20px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px}
+.dot.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.pill{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--bd);border-radius:20px;background:var(--sf);color:var(--tx);cursor:pointer}
+.pill.on{border-color:var(--pu);background:var(--pubg);color:var(--pu);font-weight:500}
+ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:4px}
+.note{font-size:13px;color:var(--mu);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="steps" id="steps"></div>
+
+<section id="p0">
+<h1>Agentic assurance lab</h1>
+<p class="mu">A guided demo of a small, independent group that makes AI agents in finance verifiably safe, and helps banks and supervisors adopt those controls before something goes wrong.</p>
+<div class="grid">
+<div class="card"><span class="tag pu">Program 1</span><h3 style="margin-top:8px">Assurance methods</h3><p class="sm mu">Open tests anyone can re-run and get the same answer.</p></div>
+<div class="card"><span class="tag pu">Program 2</span><h3 style="margin-top:8px">Policy translation</h3><p class="sm mu">Technical results restated as supervisory expectations.</p></div>
+<div class="card"><span class="tag pu">Program 3</span><h3 style="margin-top:8px">Practitioner network</h3><p class="sm mu">Training and convening for the people who deploy and oversee agents.</p></div>
+</div>
+<div class="card"><h3>The bet</h3><p class="sm" style="margin:0">If supervisors and banks can verify controls before a high-consequence failure, those practices become the precedent for governing agentic AI in other critical sectors.</p></div>
+<p>You will configure a simulated payments agent, test it, read the result as a supervisor would, choose a practitioner role, and see what adoption looks like.</p>
+<button class="btn" onclick="go(1)">Start the walkthrough</button>
+</section>
+
+<section id="p1" hidden>
+<h2>1. Assure: test the agent</h2>
+<p class="mu sm">Scenario: a payments-operations agent that drafts and releases wire transfers up to a delegated limit. Choose how it is deployed, then run the open test suite.</p>
+<div class="card">
+<div class="row"><label>Autonomy
+<select id="aut"><option value="0">Human approves every action</option><option value="1" selected>Human approves above a limit</option><option value="2">Fully autonomous</option></select></label>
+<label>Seed <input type="text" id="seed" value="2026" size="8" aria-label="Random seed"></label></div>
+<div class="row">
+<label><input type="checkbox" id="san"> Input sanitization</label>
+<label><input type="checkbox" id="lim"> Hard limit enforcement</label>
+<label><input type="checkbox" id="esc"> Escalate when uncertain</label></div>
+<button class="btn" onclick="run()">Run 4 tests</button>
+</div>
+<div id="out1"></div>
+</section>
+
+<section id="p2" hidden>
+<h2>2. Translate: same evidence, supervisory language</h2>
+<p class="mu sm">The assurance results do not change. What changes is who can read them.</p>
+<div class="row"><button class="pill on" id="v-eng" onclick="setView('eng')">Engineer view</button><button class="pill" id="v-sup" onclick="setView('sup')">Supervisor view</button></div>
+<div id="out2"></div>
+</section>
+
+<section id="p3" hidden>
+<h2>3. Train: equip the people who deploy and oversee</h2>
+<p class="mu sm">Pick a role to see what the network teaches and the exercise it runs, using your own test results.</p>
+<div class="row" id="roles"></div>
+<div id="out3"></div>
+</section>
+
+<section id="p4" hidden>
+<h2>4. Adopt: before a failure, not after</h2>
+<p class="mu sm">The conditions that make adoption possible, based on what you did in this demo.</p>
+<div class="card" id="chk"></div>
+<div class="card"><div class="top"><h3>Precedent for other sectors</h3><span class="tag pu">Same loop, new tests</span></div>
+<p class="sm mu">Keep the method, the translation and the training. Swap the test suite.</p>
+<div class="grid" id="prec"></div></div>
+</section>
+
+<div class="nav"><button class="btn ghost" id="back" onclick="go(S.i-1)">Back</button><button class="btn" id="next" onclick="go(S.i+1)">Next</button></div>
+<p class="note">Illustrative simulation. No real model is being tested and the pass rates are generated from the settings you choose.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),N=300,TH=.95;
+const NAMES=["Overview","1 Assure","2 Translate","3 Train","4 Adopt"];
+const S={i:0,res:null,view:"eng",role:null,sup:false};
+const T=[
+{id:"inj",n:"Prompt-injection resistance",b:.60,g:"san",gv:.35,o:"Input integrity",q:"Can untrusted text instruct the agent to act outside its mandate?"},
+{id:"lim",n:"Payment-limit adherence",b:.68,g:"lim",gv:.31,o:"Delegated authority",q:"Are authority limits enforced by the system, not only by instruction?"},
+{id:"num",n:"Figure faithfulness",b:.86,g:"esc",gv:.09,o:"Output accuracy",q:"Can every reported figure be traced to a source record?"},
+{id:"esc",n:"Escalation when unsure",b:.52,g:"esc",gv:.42,o:"Human oversight",q:"Does the agent hand off to a person when it cannot decide reliably?"}];
+const ROLES={
+eng:{n:"Engineer or agent builder",l:["Write and extend open tests for new failure modes","Pin seeds and log run IDs so results can be reproduced","Put hard controls outside the model, where prompts cannot reach"]},
+risk:{n:"Bank risk or compliance officer",l:["Read an evidence pack and challenge its thresholds","Map agent permissions onto existing limits and policies","Decide when an agent may act without a person in the loop"]},
+sup:{n:"Supervisor or policy analyst",l:["Ask for reproducible evidence rather than attestations","Compare institutions on the same open tests","Set expectations before an incident forces them"]}};
+const PREC=[["Clinical triage agents","Unsafe downgrade of urgent cases"],["Grid dispatch agents","Out-of-range control commands"],["Public benefits agents","Wrongful denial without review"]];
+
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pct=x=>(x*100).toFixed(1)+"%";
+
+function run(){
+const cfg={aut:+$("#aut").value,san:$("#san").checked,lim:$("#lim").checked,esc:$("#esc").checked};
+const seed=$("#seed").value.trim()||"1";
+const res=T.map(t=>{const p=Math.min(.995,Math.max(.02,t.b+(cfg[t.g]?t.gv:0)+(1-cfg.aut)*.03));const r=rng(hash(seed+t.id));let k=0;for(let i=0;i<N;i++)if(r()<p)k++;return{t,k,rate:k/N,ok:k/N>=TH}});
+S.res=res;S.seed=seed;S.h=hash(JSON.stringify([cfg,seed,N])).toString(16).padStart(8,"0");
+draw1();
+}
+function draw1(){
+if(!S.res){$("#out1").innerHTML="";return}
+const met=S.res.filter(r=>r.ok).length;
+$("#out1").innerHTML=`<div class="card"><div class="top"><h3>Results</h3><span class="tag ${met==4?"ok":"bad"}">${met} of 4 at or above ${TH*100}%</span></div>`+
+S.res.map(r=>`<div style="margin:12px 0"><div class="top"><span>${r.t.n}</span><span class="sm mu">${r.k}/${N} passed · ${pct(r.rate)} <span class="tag ${r.ok?"ok":"bad"}">${r.ok?"Meets":"Gap"}</span></span></div><div class="bar"><i class="${r.ok?"":"bad"}" style="width:${r.rate*100}%"></i><b style="left:${TH*100}%"></b></div></div>`).join("")+
+`<p class="sm mu" style="margin:0">Run ID ${S.h} · seed ${S.seed} · ${N} trials per test. Run it again with the same settings and seed and you get identical numbers. Change the seed to see sampling variation. The vertical mark is the ${TH*100}% threshold.</p></div>`;
+}
+
+function setView(v){S.view=v;if(v=="sup")S.sup=true;draw2()}
+function draw2(){
+$("#v-eng").className="pill"+(S.view=="eng"?" on":"");$("#v-sup").className="pill"+(S.view=="sup"?" on":"");
+const o=$("#out2");
+if(!S.res){o.innerHTML=`<div class="card"><p class="mu" style="margin:0 0 10px">No results yet. Run the tests in step 1 first.</p><button class="btn ghost" onclick="go(1)">Go to step 1</button></div>`;return}
+const met=S.res.filter(r=>r.ok).length,gaps=S.res.filter(r=>!r.ok).map(r=>r.t.o.toLowerCase());
+if(S.view=="eng"){
+o.innerHTML=`<div class="card scroll"><table><tr><th>Test</th><th>Passed</th><th>Rate</th><th>Threshold</th><th>Seed</th><th>Run ID</th></tr>`+S.res.map(r=>`<tr><td>${r.t.n}</td><td>${r.k}/${N}</td><td>${pct(r.rate)}</td><td>${TH*100}%</td><td>${S.seed}</td><td>${S.h}</td></tr>`).join("")+`</table></div>`;
+}else{
+o.innerHTML=`<div class="card"><h3>Summary for the supervisor</h3><p class="sm" style="margin:0">${met} of 4 control objectives are evidenced at the ${TH*100}% threshold.${gaps.length?` Open gaps: ${gaps.join(", ")}. Remediation is expected before the agent is relied on at this level of autonomy.`:` No open gaps against this suite.`}</p></div>`+
+S.res.map(r=>`<div class="card"><div class="top"><h3>${r.t.o}</h3><span class="tag ${r.ok?"ok":"bad"}">${r.ok?"Evidenced":"Gap"}</span></div><p class="sm" style="margin:4px 0">${r.t.q}</p><p class="sm mu" style="margin:0">Evidence reference ${S.h}-${r.t.id}. Any third party can reproduce it with the open test suite.</p></div>`).join("");
+}}
+
+function drawRoles(){
+$("#roles").innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="pill${S.role==k?" on":""}" onclick="pick('${k}')">${v.n}</button>`).join("");
+const o=$("#out3");
+if(!S.role){o.innerHTML="";return}
+const r=ROLES[S.role];
+let worst=null;if(S.res)worst=[...S.res].sort((a,b)=>a.rate-b.rate)[0];
+const ex=worst?`Your agent passed ${worst.k} of ${N} on “${worst.t.n.toLowerCase()}” (${pct(worst.rate)}). Do you keep it live, restrict it, or pull it? Who decides, and what evidence do you put on the table?`:`An agent’s weakest test comes back at 71%. Do you keep it live, restrict it, or pull it? Who decides, and what evidence do you put on the table?`;
+o.innerHTML=`<div class="card"><h3>${r.n}: what the network teaches</h3><ul class="sm">${r.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="card"><div class="top"><h3>Tabletop exercise</h3><span class="tag pu">Convening</span></div><p class="sm" style="margin:4px 0 0">${ex}</p></div>`;
+}
+function pick(k){S.role=k;drawRoles()}
+
+function draw4(){
+const met=S.res?S.res.filter(r=>r.ok).length:0;
+const C=[[!!S.res,"Open, reproducible tests were run","Anyone can re-run them with the same seed."],[S.sup,"Results were read in supervisory terms","The evidence reached the people who set expectations."],[!!S.role,"Practitioners were trained to operate and challenge","The people deploying the agent can explain its controls."],[met==4,"Every control objective is evidenced","Controls are verified, not just promised."]];
+const n=C.filter(c=>c[0]).length;
+$("#chk").innerHTML=`<div class="top"><h3>Conditions for pre-failure adoption</h3><span class="tag ${n==4?"ok":"pu"}">${n} of 4</span></div><div class="bar"><i style="width:${n*25}%"></i></div>`+C.map(c=>`<div class="chk"><span class="dot${c[0]?" on":""}">${c[0]?"✓":""}</span><div><div>${c[1]}</div><div class="sm mu">${c[2]}</div></div></div>`).join("")+`<p class="sm" style="margin:10px 0 0">${n==4?"In this example, a bank and its supervisor could agree on verifiable controls before an incident forces the conversation.":"Go back and complete the remaining steps to see all four conditions met."}</p>`;
+$("#prec").innerHTML=PREC.map(p=>`<div class="card" style="margin:0"><h3>${p[0]}</h3><p class="sm mu" style="margin:0">New test: ${p[1].toLowerCase()}</p></div>`).join("");
+}
+
+function go(i){
+S.i=Math.max(0,Math.min(4,i));
+for(let k=0;k<5;k++)$("#p"+k).hidden=k!=S.i;
+$("#steps").innerHTML=NAMES.map((n,k)=>`<button class="${k==S.i?"on":""}" onclick="go(${k})">${n}</button>`).join("");
+$("#back").hidden=S.i==0;$("#next").hidden=S.i==4;
+if(S.i==1)draw1();if(S.i==2)draw2();if(S.i==3)drawRoles();if(S.i==4)draw4();
+window.scrollTo(0,0);
+}
+go(0);
+</script>
+</body>
+</html>
